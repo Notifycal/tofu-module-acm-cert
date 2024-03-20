@@ -1,6 +1,9 @@
 terraform {
   required_providers {
-    # TODO: Add your module providers here
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.0"
+    }
   }
   required_version = ">= 1.6"
 }

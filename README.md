@@ -1,6 +1,6 @@
-# template-tofu-module
+# tofu-module-acm-cert
 
-This is a template repo to help set up OpenTofu modules.
+TF module to setup AWS ACM Certificates (AWS' Let's Encrypt of sorts).
 
 ## Upgrading this from the template repository.
 
