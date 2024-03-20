@@ -2,13 +2,11 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - 'CHANGELOG.md'    # This is what release-please changes in the release PRs
   pull_request:
     branches:
       - main
     paths-ignore:
-      - 'CHANGELOG.md'
+      - 'CHANGELOG.md'  # This is what release-please changes in the release PRs
 
 concurrency:
   # github.head_ref is only set when the workflow was triggered by a pull_request and it
