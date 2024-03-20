@@ -4,7 +4,7 @@ This is a template repo to help set up OpenTofu modules.
 
 ## Upgrading this from the template repository.
 
-Run the following commands in the [templated repo](https://github.com/Notifycal/template-tofu-module):
+Run the following commands in the templated repo:
 
 1. Add the template repo as the `template` remote: 
 ```
