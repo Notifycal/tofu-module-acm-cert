@@ -1,0 +1,88 @@
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'CHANGELOG.md'    # This is what release-please changes in the release PRs
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - 'CHANGELOG.md'
+
+concurrency:
+  # github.head_ref is only set when the workflow was triggered by a pull_request and it
+  # contains the value of the source branch of the PR.
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+name: release-tofu-module
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  cd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      
+      # Using this to avoid unnecessary runs when files have not changed
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            tf:
+              - '*.tf'
+
+      - name: Validate commits with commitlint
+        uses: wagoid/commitlint-github-action@v5
+        id: commitlint
+        with:
+          configFile: .commitlintrc.json
+
+      - name: Get tofu version from .opentofu-version
+        run: echo "tofu_version=$(cat .opentofu-version)" >> $GITHUB_OUTPUT
+        id: get_tofu_version
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_version: ${{ steps.get_tofu_version.outputs.tofu_version }}
+
+      - run: tofu init && tofu validate
+
+      - run: tofu fmt
+        if: github.event_name == 'pull_request'
+
+      - name: Render OpenTofu docs
+        if: github.event_name == 'pull_request'
+        uses: terraform-docs/gh-actions@v1
+        with:
+          output-method: inject
+          config-file: .terraform-docs.yaml
+
+      - name: Debug
+        if: github.event_name == 'pull_request'
+        run: |
+          ls -lha .git
+          ls -lha .git/objects
+
+      - name: Fix .git owner
+        if: github.event_name == 'pull_request'
+        run: sudo chown runner:docker -R .git
+        # https://github.com/terraform-docs/gh-actions/issues/90
+
+      - name: 'Push to ${{ github.head_ref || github.ref_name }}'
+        if: github.event_name == 'pull_request'
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add .
+          git commit -m "ci(auto): generate docs and format" || exit 0
+          git push
+      
+      - id: release-please
+        if: github.event_name == 'push'
+        uses: google-github-actions/release-please-action@v4
+        with:
+          release-type: terraform-module

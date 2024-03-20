@@ -1,0 +1,5 @@
+{
+  "rules": {
+    "body-max-length": [0]
+  }
+}
