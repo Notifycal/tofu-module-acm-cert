@@ -33,7 +33,7 @@ git merge template/[branch to merge] --allow-unrelated-histories
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 5.41.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 5.43.0 |
 
 ## Resources
 
