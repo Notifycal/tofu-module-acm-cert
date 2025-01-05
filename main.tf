@@ -4,8 +4,6 @@ data "aws_route53_zone" "target_hz" {
 }
 
 resource "aws_acm_certificate" "this" {
-  provider = aws.acm
-
   domain_name               = var.domain_name
   subject_alternative_names = var.subject_alternative_names
 
@@ -21,8 +19,6 @@ resource "aws_acm_certificate" "this" {
 }
 
 resource "aws_acm_certificate_validation" "this" {
-  provider = aws.acm
-
   count = var.create_dns_validation_records ? 1 : 0
 
   certificate_arn         = aws_acm_certificate.this.arn
