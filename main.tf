@@ -1,6 +1,6 @@
 data "aws_route53_zone" "target_hz" {
   count = var.create_dns_validation_records ? 1 : 0
-  name = var.hosted_zone_name
+  name  = var.hosted_zone_name
 }
 
 resource "aws_acm_certificate" "this" {
