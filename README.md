@@ -33,7 +33,7 @@ git merge template/[branch to merge] --allow-unrelated-histories
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 5.43.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 5.82.2 |
 
 ## Resources
 
@@ -48,8 +48,9 @@ git merge template/[branch to merge] --allow-unrelated-histories
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| <a name="input_create_dns_validation_records"></a> [create\_dns\_validation\_records](#input\_create\_dns\_validation\_records) | Set to false if you want to handle the certificate validation records out of AWS (ie: Cloudflare) | `bool` | n/a | yes |
 | <a name="input_domain_name"></a> [domain\_name](#input\_domain\_name) | n/a | `string` | n/a | yes |
-| <a name="input_hosted_zone_name"></a> [hosted\_zone\_name](#input\_hosted\_zone\_name) | n/a | `string` | n/a | yes |
+| <a name="input_hosted_zone_name"></a> [hosted\_zone\_name](#input\_hosted\_zone\_name) | n/a | `string` | `null` | no |
 | <a name="input_subject_alternative_names"></a> [subject\_alternative\_names](#input\_subject\_alternative\_names) | n/a | `list(string)` | `[]` | no |
 | <a name="input_validation_dns_record_ttl"></a> [validation\_dns\_record\_ttl](#input\_validation\_dns\_record\_ttl) | n/a | `number` | `60` | no |
 
@@ -58,4 +59,5 @@ git merge template/[branch to merge] --allow-unrelated-histories
 | Name | Description |
 |------|-------------|
 | <a name="output_acm_certificate_arn"></a> [acm\_certificate\_arn](#output\_acm\_certificate\_arn) | n/a |
+| <a name="output_certificate_validation_dns_records"></a> [certificate\_validation\_dns\_records](#output\_certificate\_validation\_dns\_records) | Useful for validating the Certificate through DNS outside of AWS |
 <!-- END_TF_DOCS -->
