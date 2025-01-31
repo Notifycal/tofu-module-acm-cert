@@ -97,14 +97,24 @@ jobs:
       - run: tofu fmt -recursive
         if: github.event_name == 'pull_request'
 
+      - id: has_submodules
+        run: |
+          if [[ -d "modules/" ]]; then
+            echo "RECURSIVE=true" >> "${GITHUB_ENV}"
+            echo "RECURSIVE_PATH=modules" >> "${GITHUB_ENV}"
+          else
+            echo "RECURSIVE=false" >> "${GITHUB_ENV}"
+            echo "RECURSIVE_PATH=" >> "${GITHUB_ENV}"
+          fi
+
       - name: Render OpenTofu docs
         if: github.event_name == 'pull_request'
         uses: terraform-docs/gh-actions@v1
         with:
           output-method: inject
           config-file: .terraform-docs.yaml
-          recursive: true
-          recursive-path: 'modules'
+          recursive: ${{ env.RECURSIVE }}
+          recursive-path: ${{ env.RECURSIVE_PATH }}
 
       - name: Debug
         if: github.event_name == 'pull_request'
