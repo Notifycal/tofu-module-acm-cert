@@ -83,7 +83,7 @@ jobs:
           TOFU_VERSION: ${{ steps.get_tofu_version.outputs.tofu_version }}
 
       - name: TF init and validate
-        run: | 
+        run: |
           CHANGED_MODULES=$(echo '${{ steps.filter.outputs.changes }}' | jq -r '.[]')
 
           for dir in ${CHANGED_MODULES}; do
