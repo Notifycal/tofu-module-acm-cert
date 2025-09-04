@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/Notifycal/tofu-module-acm-cert/compare/v0.2.0...v0.3.0) (2025-09-04)
+
+
+### Features
+
+* allow for other dns validation vendor. Cloudflare in concrete. ([#12](https://github.com/Notifycal/tofu-module-acm-cert/issues/12)) ([5a3fdd9](https://github.com/Notifycal/tofu-module-acm-cert/commit/5a3fdd96f7f4889c8230e115794827259bcbaea0))
+
 ## [0.2.0](https://github.com/Notifycal/tofu-module-acm-cert/compare/v0.1.0...v0.2.0) (2025-01-05)
 
 
