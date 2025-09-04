@@ -8,19 +8,32 @@ variable "subject_alternative_names" {
   default = []
 }
 
-variable "create_dns_validation_records" {
-  type        = bool
-  description = "Set to false if you want to handle the certificate validation records out of AWS (ie: Cloudflare)"
-}
+variable "dns_validation_config" {
+  type = object({
+    vendor = string
+    ttl    = optional(number, 60)
+    aws = optional(object({
+      hosted_zone_name = string
+    }))
+    cloudflare = optional(object({
+      zone_id = string
+      proxied = optional(bool, false)
+    }))
+  })
+  description = "DNS validation configuration with vendor-specific settings"
 
-# the following variables are for when `create_dns_validation_records` is true (AWS handles DNS records for the validation)
+  validation {
+    condition     = contains(["aws", "cloudflare", "external"], var.dns_validation_config.vendor)
+    error_message = "vendor must be one of: aws, cloudflare, external"
+  }
 
-variable "hosted_zone_name" {
-  type    = string
-  default = null
-}
+  validation {
+    condition     = var.dns_validation_config.vendor != "aws" || var.dns_validation_config.aws != null
+    error_message = "aws configuration is required when vendor is 'aws'"
+  }
 
-variable "validation_dns_record_ttl" {
-  type    = number
-  default = 60
+  validation {
+    condition     = var.dns_validation_config.vendor != "cloudflare" || var.dns_validation_config.cloudflare != null
+    error_message = "cloudflare configuration is required when vendor is 'cloudflare'"
+  }
 }

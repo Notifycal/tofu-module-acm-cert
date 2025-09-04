@@ -1,6 +1,6 @@
 data "aws_route53_zone" "target_hz" {
-  count = var.create_dns_validation_records ? 1 : 0
-  name  = var.hosted_zone_name
+  count = var.dns_validation_config.vendor == "aws" ? 1 : 0
+  name  = var.dns_validation_config.aws.hosted_zone_name
 }
 
 resource "aws_acm_certificate" "this" {
@@ -19,8 +19,8 @@ resource "aws_acm_certificate" "this" {
 }
 
 resource "aws_acm_certificate_validation" "this" {
-  count = var.create_dns_validation_records ? 1 : 0
+  count = var.dns_validation_config.vendor == "aws" ? 1 : 0
 
   certificate_arn         = aws_acm_certificate.this.arn
-  validation_record_fqdns = [for record in aws_route53_record.this : record.fqdn]
+  validation_record_fqdns = [for record in aws_route53_record.dns_validate : record.fqdn]
 }
