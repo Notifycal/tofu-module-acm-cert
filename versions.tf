@@ -6,7 +6,7 @@ terraform {
     }
     cloudflare = {
       source  = "cloudflare/cloudflare"
-      version = ">= 4.0, < 5.0"
+      version = "< 5.10"
     }
   }
   required_version = ">= 1.6"
