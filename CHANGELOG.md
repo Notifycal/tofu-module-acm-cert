@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/Notifycal/tofu-module-acm-cert/compare/v0.3.0...v1.0.0) (2025-09-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* upgrade Cloudflare provider to v5 ([#16](https://github.com/Notifycal/tofu-module-acm-cert/issues/16))
+
+### Features
+
+* upgrade Cloudflare provider to v5 ([#16](https://github.com/Notifycal/tofu-module-acm-cert/issues/16)) ([b70248d](https://github.com/Notifycal/tofu-module-acm-cert/commit/b70248d3fb217f552f5c246dee05dd92c61fde37))
+
 ## [0.3.0](https://github.com/Notifycal/tofu-module-acm-cert/compare/v0.2.0...v0.3.0) (2025-09-04)
 
 
