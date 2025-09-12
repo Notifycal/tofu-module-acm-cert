@@ -14,11 +14,12 @@ resource "aws_route53_record" "dns_validate" {
   records         = [each.value.record]
 }
 
-resource "cloudflare_record" "dns_validate" {
+resource "cloudflare_dns_record" "dns_validate" {
   for_each = var.dns_validation_config.vendor == "cloudflare" ? {
     for dvo in aws_acm_certificate.this.domain_validation_options : dvo.domain_name => {
-      name   = dvo.resource_record_name
-      record = dvo.resource_record_value
+      # AWS appends a trailing dot, that causes changes for every plan/apply in Cloudflare
+      name   = replace(dvo.resource_record_name, "/\\.$/", "")
+      record = replace(dvo.resource_record_value, "/\\.$/", "")
       type   = dvo.resource_record_type
     }
   } : {}
